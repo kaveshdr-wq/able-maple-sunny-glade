@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "KaveshMed — Dr Kavesh Patmanathan Virtual Clinic",
+      "hasCanvas": false,
+      "bodyTextLen": 3420,
+      "bodyTextHash": "6ce0bd3871373fc4f208c58ce2dd2d9eb4eee3c99bbb158ceb26887bcdff3e7f",
+      "bodyTextPrefix": "Kuala Lumpur Emergency 999 KaveshMed Personal virtual clinic Hea",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "KaveshMed — Dr Kavesh Patmanathan Virtual Clinic",
+      "hasCanvas": false,
+      "bodyTextLen": 3409,
+      "bodyTextHash": "b351df06d9e97e34d766bf13f7a9e6f92eec7ab1a3bbe78a79b7d261fba7b3d2",
+      "bodyTextPrefix": "Kuala Lumpur Emergency 999 KaveshMed Personal virtual clinic EN ",
+      "horizontalOverflow": false,
+      "consoleErrors": [
+        "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s https://react.dev/link/hydration-mismatch \n\n  ...\n    <SafeFragment fallback={function fallback}>\n      <MatchInnerImpl match={{id:\"//\",ssr:true, ...}}>\n        <Lazy>\n          <Home>\n            <div className=\"min-h-scre...\">\n              <EmergencyStrip>\n              <SiteHeader>\n              <main>\n                <section>\n                <section>\n                <section>\n                <section>\n                <CareNavigator>\n                <section>\n                <HealthHub>\n                  <section id=\"tools\" className=\"border-t b...\">\n                    <div className=\"mx-auto ma...\">\n                      <p>\n                      <h2>\n                      <p>\n                      <div>\n                      <div className=\"mt-6 round...\">\n                        <BmiPanel>\n                          <div>\n                            <h3>\n                            <p>\n                            <div className=\"mt-5 grid ...\">\n                              <div>\n                                <Label>\n                                <Input id=\"bh\" type=\"number\" value=\"\" onChange={function onChange} placeholder=\"170\">\n                                  <input\n                                    className=\"h-11 w-full rounded-md border border-line bg-surface px-3.5 text-sm tex...\"\n                                    id=\"bh\"\n                                    type=\"number\"\n                                    value=\"\"\n                                    onChange={function onChange}\n                                    placeholder=\"170\"\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                              <div>\n                                <Label>\n                                <Input id=\"bw\" type=\"number\" value=\"\" onChange={function onChange} placeholder=\"68\">\n                                  <input\n                                    className=\"h-11 w-full rounded-md border border-line bg-surface px-3.5 text-sm tex...\"\n                                    id=\"bw\"\n                                    type=\"number\"\n                                    value=\"\"\n                                    onChange={function onChange}\n                                    placeholder=\"68\"\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                            ...\n                        ...\n                      ...\n                ...\n              ...\n"
+      ],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
