@@ -72,7 +72,7 @@ export function HealthHub() {
         <h2 className="mt-3 max-w-2xl text-3xl font-medium sm:text-4xl">{t("hub_title")}</h2>
         <p className="mt-3 max-w-2xl text-muted">{t("hub_sub")}</p>
 
-        <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="Health topics">
           {topics.map((h) => {
             const Icon = ICONS[h.id];
             const active = topic === h.id;
@@ -80,9 +80,9 @@ export function HealthHub() {
               <button
                 key={h.id}
                 type="button"
-                onMouseEnter={() => setTopic(h.id)}
-                onFocus={() => setTopic(h.id)}
                 onClick={() => setTopic(h.id)}
+                aria-pressed={active}
+                aria-controls="health-topic-panel"
                 className={cn(
                   "rounded-lg border px-3 py-3 text-left transition-colors",
                   active ? "border-primary bg-primary text-primary-fg" : "border-line bg-canvas hover:bg-soft",
@@ -96,7 +96,7 @@ export function HealthHub() {
           })}
         </div>
 
-        <div className="mt-6 rounded-xl border border-line bg-canvas p-5 sm:p-7">
+        <div id="health-topic-panel" role="region" aria-label={topics.find((h) => h.id === topic)?.title} aria-live="polite" className="mt-6 rounded-xl border border-line bg-canvas p-5 sm:p-7">
           {topic === "water" && <WaterPanel />}
           {topic === "bmi" && <BmiPanel />}
           {topic === "dengue" && <DenguePanel />}
@@ -208,7 +208,7 @@ function BmiPanel() {
         {t("bmi_calc")}
       </Button>
       {out && (
-        <p className={cn("mt-4 font-display text-2xl", tone === "ok" ? "text-ok" : tone === "warn" ? "text-warn" : "text-danger")}>
+        <p role="status" aria-live="polite" className={cn("mt-4 font-display text-2xl", tone === "ok" ? "text-ok" : tone === "warn" ? "text-warn" : "text-danger")}>
           {out}
         </p>
       )}
@@ -400,15 +400,16 @@ function PubmedPanel() {
           placeholder={t("lib_ph")}
           onKeyDown={(e) => e.key === "Enter" && void run()}
         />
-        <Button onClick={() => void run()}>{t("lib_search")}</Button>
+        <Button onClick={() => void run()} disabled={loading || !q.trim()}>{t("lib_search")}</Button>
       </div>
       {expanded && (
         <p className="mt-3 text-xs text-muted">
           {t("search_expanded")}: {expanded}
         </p>
       )}
-      {loading && <p className="mt-4 text-sm text-muted">{t("searching")}</p>}
-      {err && <p className="mt-4 text-sm text-danger">{err}</p>}
+      {loading && <p className="mt-4 text-sm text-muted" role="status" aria-live="polite">{t("searching")}</p>}
+      {err && <p className="mt-4 text-sm text-danger" role="alert">{err}</p>}
+      {!loading && !err && q.trim() && results.length === 0 && <p className="mt-4 rounded-md bg-surface px-4 py-3 text-sm text-muted" role="status">No articles found. Try a broader search term.</p>}
       <div className="mt-4 space-y-2">
         {results.map((r) => (
           <a

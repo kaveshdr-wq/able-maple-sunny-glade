@@ -59,6 +59,22 @@
     cursor: pointer;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  :target {
+    scroll-margin-top: 5.5rem;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+
   ::selection {
     background: color-mix(in oklab, var(--color-primary) 22%, transparent);
     color: var(--color-ink);

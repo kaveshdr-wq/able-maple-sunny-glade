@@ -139,27 +139,40 @@ export function ClinicApp() {
           <Badge tone={isDoctor ? "primary" : "muted"}>{isDoctor ? t("role_doctor") : t("role_patient")}</Badge>
         </div>
 
-        <div className="mt-6 flex gap-2 overflow-x-auto pb-1">
-          {visible.map((tb) => {
+        <div role="tablist" aria-label="Dashboard sections" className="mt-6 flex gap-2 overflow-x-auto pb-2">
+          {visible.map((tb, index) => {
             const Icon = tb.icon;
             return (
               <button
                 key={tb.id}
+                id={`dashboard-tab-${tb.id}`}
                 type="button"
+                role="tab"
+                aria-selected={tab === tb.id}
+                aria-controls="dashboard-tabpanel"
+                tabIndex={tab === tb.id ? 0 : -1}
                 onClick={() => setTab(tb.id)}
+                onKeyDown={(event) => {
+                  if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
+                  event.preventDefault();
+                  const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? visible.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + visible.length) % visible.length;
+                  const nextTab = visible[nextIndex];
+                  setTab(nextTab.id);
+                  document.getElementById(`dashboard-tab-${nextTab.id}`)?.focus();
+                }}
                 className={cn(
-                  "inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm",
-                  tab === tb.id ? "border-primary bg-primary text-primary-fg" : "border-line bg-surface text-muted hover:text-ink",
+                  "inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                  tab === tb.id ? "border-primary bg-primary text-primary-fg" : "border-line bg-surface text-muted hover:border-primary/50 hover:text-ink",
                 )}
               >
-                <Icon className="size-3.5" />
+                <Icon aria-hidden="true" className="size-3.5" />
                 {tb.label}
               </button>
             );
           })}
         </div>
 
-        <div className="mt-8">
+        <div id="dashboard-tabpanel" role="tabpanel" aria-labelledby={`dashboard-tab-${tab}`} tabIndex={0} className="mt-8 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
           {tab === "overview" && (
             <Overview isDoctor={isDoctor} onBook={() => setTab("book")} onVisits={() => setTab("visits")} />
           )}
