@@ -1,0 +1,78 @@
+# JalurMD — Master Project Context
+
+Last reviewed: 2026-12-06
+
+## 1. Vision
+JalurMD is the user's healthcare platform. The existing telehealth product must remain operational while the wider JalurMD ecosystem is expanded. The next initiative is **JalurMD Locum**, a platform for arranging freelance GP locum work in Malaysia.
+
+This vault is the durable project record and should be portable across AI providers.
+
+## 2. Confirmed JalurMD Locum requirements
+- Product: JalurMD Locum.
+- Geography: nationwide Malaysia.
+- Clinical scope: General Practice (GP).
+- Target clients: clinics and private hospitals.
+- Doctor's employment model: independent.
+- Rate preference: fixed rates; exact amount and rate unit remain undecided.
+- Operating model: **hybrid** — launch around the owner's own locum service, with architecture capable of expanding into a multi-doctor marketplace.
+- Existing JalurMD telehealth continues separately.
+- Locum should be modelled on and integrated with the existing JalurMD experience.
+- Manychat / WhatsApp is intended to support booking and communication, but is not the entire platform.
+
+## 3. Proposed product surfaces — not verified live
+The user has referenced both https://jalurmd.netlify.app/ and https://jalurmd.pages.dev/. Confirm the canonical domain and hosting before changing links.
+- Integrated entry point: proposed /locum route.
+- Dedicated surface: proposed locum.jalurmd.com.
+DNS, hosting and production routing have not been verified in this snapshot.
+
+## 4. Primary user groups
+1. Locum doctors: profiles, professional credential verification, availability, shift discovery/application and booking confirmation.
+2. Healthcare facilities: clinic/hospital organisation profiles, shift publication, applicant review and booking confirmation.
+3. Administrators: verification, moderation, support and operational oversight.
+4. Telehealth patients: continue using the existing telehealth journey; not the primary Locum users.
+
+## 5. Core workflows to design
+- Doctor registration and professional credential verification.
+- Facility and branch registration/verification.
+- Shift creation with location, date, hours, requirements and fixed compensation.
+- Doctor discovery/application or invitation.
+- Facility review and booking confirmation.
+- Notifications and WhatsApp handoff/automation.
+- Shift completion, cancellation, feedback and audit history.
+- Administrative review and support.
+
+Credential requirements, cancellation rules, payment, invoicing, tax, insurance, indemnity and dispute handling remain to be specified. Do not invent policy.
+
+## 6. Requested deliverables
+Professional profile; Manychat/WhatsApp booking flow; detailed architecture; user journeys; database structure; implementation roadmap; continuity vault and compact handovers.
+
+## 7. Existing technology — inspected repository facts
+The private repository is kaveshdr-wq/able-maple-sunny-glade. The inspected branch is locum-development.
+- React 19.
+- TanStack Start / Router / Query.
+- Better Auth is present.
+- PostgreSQL-related code uses Kysely and pg.
+- PGlite is present for embedded/preview use.
+- Existing clinic-facing UI and server modules, authentication infrastructure, routes and database helpers exist.
+- Build script runs the Vite build followed by database migration.
+- Repository-specific AGENTS.md contains important development constraints. Read it before editing application code.
+
+The repository is not a blank starter. Preserve the existing app shell, authentication and platform integration conventions. Do not replace the telehealth experience as part of Locum work.
+
+## 8. Database and external service status
+- Code indicates PostgreSQL/Kysely infrastructure and PGlite preview support. Inspect migrations and runtime configuration before deciding how Locum tables should be deployed.
+- A Supabase project was previously referenced, but an earlier connection attempt failed with an authentication/authorization error. Supabase is **not verified as the active production database**.
+- Manychat login was reported successful by the user; connected channel/platform was uncertain. WhatsApp Business connection and automation status are unverified.
+- No production Locum schema is confirmed in this initial vault.
+
+## 9. Current implementation status — 2026-12-06
+- GitHub repository exists; default branch is main.
+- Branch locum-development exists.
+- Initial continuity vault documents are being added to project-vault/.
+- No Locum marketplace features are confirmed implemented.
+- No Locum-specific database migrations are confirmed.
+- No dedicated Locum domain or production deployment is confirmed.
+- No automated 3,000-word checkpoint mechanism is configured. This is a manual working convention unless separate automation is explicitly set up and tested.
+
+## 10. Operating principles
+Preserve telehealth continuity; launch owner-operated first but design for marketplace expansion; enforce distinct doctor, facility and admin permissions; protect credentials and patient data; record schema changes through migrations; distinguish implemented functionality from proposals; never expose secrets or patient information.
