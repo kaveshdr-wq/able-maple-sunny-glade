@@ -14,6 +14,8 @@ Last updated: 2026-12-06
 | D-008 | Checkpoint approximately every 3,000 conversation words, plus milestones | User-confirmed | Supports smaller-context models |
 | D-009 | GitHub master storage and Markdown canonical format; ZIP exports desired | Accepted | Markdown vault being added; ZIP not yet generated |
 | D-010 | Do not assume Supabase is production database | Technical safeguard | Previous access attempt failed; current code shows PostgreSQL/Kysely and PGlite |
+| D-011 | Locum schema is additive and separate from telehealth clinical tables | Implementation draft committed | `migrations/0003_locum.sql`; not applied pending review/testing |
+| D-012 | Locum roles are separate doctor profiles, facility-scoped memberships and explicit platform-admin grants | Implementation contract committed | Do not expand existing `profiles.role` for marketplace permissions |
 
 ## Open decisions
 - Confirm canonical JalurMD domain and hosting.
