@@ -72,7 +72,8 @@ create table if not exists locum_facility_sites (
   contact_phone text,
   is_active boolean not null default true,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  unique (id, facility_id)
 );
 create index if not exists locum_facility_sites_facility_idx
   on locum_facility_sites (facility_id, is_active);
@@ -118,7 +119,7 @@ create index if not exists locum_doctor_availability_doctor_idx
 create table if not exists locum_shifts (
   id text primary key,
   facility_id text not null references locum_facilities (id) on delete restrict,
-  site_id text not null references locum_facility_sites (id) on delete restrict,
+  site_id text not null,
   title text not null,
   description text,
   clinical_scope text not null default 'gp' check (clinical_scope = 'gp'),
@@ -135,7 +136,10 @@ create table if not exists locum_shifts (
   published_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  check (ends_at > starts_at)
+  check (ends_at > starts_at),
+  unique (id, facility_id),
+  foreign key (site_id, facility_id)
+    references locum_facility_sites (id, facility_id) on delete restrict
 );
 create index if not exists locum_shifts_facility_status_idx
   on locum_shifts (facility_id, status, starts_at);
@@ -144,14 +148,16 @@ create index if not exists locum_shifts_search_idx
 
 create table if not exists locum_shift_applications (
   id text primary key,
-  shift_id text not null references locum_shifts (id) on delete cascade,
+  shift_id text not null,
   doctor_profile_id text not null references locum_doctor_profiles (id) on delete restrict,
   message text,
   status text not null default 'submitted'
     check (status in ('submitted', 'shortlisted', 'accepted', 'declined', 'withdrawn')),
   applied_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  unique (shift_id, doctor_profile_id)
+  unique (shift_id, doctor_profile_id),
+  unique (id, shift_id, doctor_profile_id),
+  foreign key (shift_id) references locum_shifts (id) on delete cascade
 );
 create index if not exists locum_shift_applications_doctor_idx
   on locum_shift_applications (doctor_profile_id, status, applied_at);
@@ -160,9 +166,9 @@ create index if not exists locum_shift_applications_shift_idx
 
 create table if not exists locum_bookings (
   id text primary key,
-  shift_id text not null references locum_shifts (id) on delete restrict,
+  shift_id text not null,
   application_id text references locum_shift_applications (id) on delete set null,
-  facility_id text not null references locum_facilities (id) on delete restrict,
+  facility_id text not null,
   doctor_profile_id text not null references locum_doctor_profiles (id) on delete restrict,
   status text not null default 'pending_confirmation'
     check (status in ('pending_confirmation', 'confirmed', 'completed', 'cancelled', 'disputed')),
@@ -174,7 +180,11 @@ create table if not exists locum_bookings (
   completed_at timestamptz,
   cancelled_at timestamptz,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  foreign key (shift_id, facility_id)
+    references locum_shifts (id, facility_id) on delete restrict,
+  foreign key (application_id, shift_id, doctor_profile_id)
+    references locum_shift_applications (id, shift_id, doctor_profile_id) on delete set null
 );
 create unique index if not exists locum_bookings_one_active_assignment_idx
   on locum_bookings (shift_id)
