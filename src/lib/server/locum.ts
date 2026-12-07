@@ -91,7 +91,7 @@ export const saveLocumDoctorProfile = createServerFn({ method: "POST" })
     const years = data.yearsExperience;
     if (displayName.length < 2) throw new Error("Enter your professional display name.");
     if (!mmcReference) throw new Error("Enter your MMC registration reference.");
-    const apcDate = new Date(\`\${apcExpiry}T00:00:00.000Z\`);
+    const apcDate = new Date(apcExpiry + "T00:00:00.000Z");
     if (
       !/^\d{4}-\d{2}-\d{2}$/.test(apcExpiry) ||
       Number.isNaN(apcDate.getTime()) ||
