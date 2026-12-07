@@ -15,7 +15,8 @@ JalurMD Locum now has its first application-level onboarding slice on the `locum
   - Existing doctor/facility status is shown.
   - UI explicitly states that secure document upload and manual credential review are not enabled yet.
 - `src/routeTree.gen.ts` registers `/locum`.
-- `src/components/site-chrome.tsx` adds a Locum navigation entry.
+- `src/components/site-chrome.tsx` adds a Locum navigation entry; the existing homepage hero also links to Locum.
+- APC expiry input is validated as a real calendar date on the server.
 - `migrations/0003_locum.sql` remains additive and separate; the verification-review check was simplified to a boolean exclusive-or constraint.
 
 ## Safety and limits
