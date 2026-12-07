@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ShieldCheck, Clock3, Languages } from "lucide-react";
+import {
+  ArrowRight, ArrowUpRight, CalendarDays, Clock3, FlaskConical,
+  Languages, MapPin, ShieldCheck, Stethoscope, Video,
+} from "lucide-react";
 import { EmergencyStrip, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { CareNavigator } from "@/components/care-navigator";
 import { HealthHub } from "@/components/health-hub";
@@ -14,27 +17,22 @@ export const Route = createFileRoute("/")({ component: Home });
 function Home() {
   const { t, lang } = useI18n();
   const [hours, setHours] = useState<{ day_of_week: number; start_time: string; end_time: string }[]>([]);
+
   useEffect(() => {
-    getClinicHours()
-      .then(setHours)
-      .catch(() => undefined);
+    getClinicHours().then(setHours).catch(() => undefined);
   }, []);
 
   const services = [
-    ["01", t("service_video"), t("service_video_desc")],
-    ["02", t("service_rx"), t("service_rx_desc")],
-    ["03", t("service_labs"), t("service_labs_desc")],
-    ["04", t("service_referral"), t("service_referral_desc")],
+    { icon: Video, title: t("service_video"), desc: t("service_video_desc"), tag: "01" },
+    { icon: Stethoscope, title: t("service_rx"), desc: t("service_rx_desc"), tag: "02" },
+    { icon: FlaskConical, title: t("service_labs"), desc: t("service_labs_desc"), tag: "03" },
+    { icon: ArrowUpRight, title: t("service_referral"), desc: t("service_referral_desc"), tag: "04" },
   ];
-  const why = [
-    [t("why_1_t"), t("why_1_d")],
-    [t("why_2_t"), t("why_2_d")],
-    [t("why_3_t"), t("why_3_d")],
-  ];
-  const how = [
-    ["01", t("how_1_t"), t("how_1_d")],
-    ["02", t("how_2_t"), t("how_2_d")],
-    ["03", t("how_3_t"), t("how_3_d")],
+  const trust = [
+    { icon: ShieldCheck, label: t("trust_mmc") },
+    { icon: ShieldCheck, label: t("trust_reg") },
+    { icon: Clock3, label: t("trust_visit") },
+    { icon: Languages, label: t("trust_lang") },
   ];
 
   return (
@@ -42,92 +40,118 @@ function Home() {
       <EmergencyStrip />
       <SiteHeader />
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
-          <div>
-            <p className="text-[11px] font-semibold tracking-[0.22em] text-primary uppercase">{t("hero_kicker")}</p>
-            <h1 className="mt-4 font-display text-[2.4rem] leading-[1.05] font-medium sm:text-6xl">{DOCTOR.fullName}</h1>
-            <p className="mt-4 text-sm text-muted">
-              {DOCTOR.qualification}
-              <br />
-              {DOCTOR.specialty} · {DOCTOR.place}
-            </p>
-            <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-ink/80">{t("hero_lead")}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" asChild>
-                <Link to="/login">
-                  {t("hero_cta")}
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <a href="#care">{t("hero_secondary")}</a>
-              </Button>
+        <section className="relative isolate overflow-hidden bg-surface">
+          <div className="pointer-events-none absolute -right-36 -top-44 -z-10 size-[34rem] rounded-full bg-primary/8 blur-3xl" />
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:py-24">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/5 px-3.5 py-2 text-xs font-semibold tracking-wide text-primary">
+                <span className="size-2 rounded-full bg-emerald-500" />
+                {t("hero_kicker")}
+              </div>
+              <h1 className="mt-7 max-w-2xl font-display text-5xl leading-[1.02] font-semibold tracking-tight text-ink sm:text-6xl lg:text-[4.5rem]">
+                {DOCTOR.fullName}
+              </h1>
+              <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-muted">
+                <span>{DOCTOR.qualification}</span>
+                <span className="hidden text-line sm:inline">•</span>
+                <span>{DOCTOR.specialty}</span>
+              </p>
+              <p className="mt-7 max-w-xl text-lg leading-8 text-ink/75">{t("hero_lead")}</p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <Button size="lg" className="h-12 rounded-full px-6 shadow-lg shadow-primary/15" asChild>
+                  <Link to="/login">
+                    {t("hero_cta")} <ArrowRight className="ml-1 size-4" />
+                  </Link>
+                </Button>
+                <Button size="lg" variant="outline" className="h-12 rounded-full border-line bg-white/70 px-6" asChild>
+                  <a href="#care">{t("hero_secondary")}</a>
+                </Button>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-2">
+                {[t("hero_registered"), t("hero_mmc"), t("hero_place")].map((item) => (
+                  <span key={item} className="rounded-full bg-canvas px-3.5 py-2 text-xs font-medium text-muted ring-1 ring-line/70">{item}</span>
+                ))}
+              </div>
             </div>
-            <div className="mt-8 flex flex-wrap gap-2">
-              <span className="rounded-full bg-soft px-3 py-1 text-xs text-muted">{t("hero_registered")}</span>
-              <span className="rounded-full bg-soft px-3 py-1 text-xs text-muted">{t("hero_mmc")}</span>
-              <span className="rounded-full bg-soft px-3 py-1 text-xs text-muted">{t("hero_place")}</span>
+
+            <div className="relative mx-auto w-full max-w-[34rem]">
+              <div className="absolute -inset-4 rounded-[2rem] bg-primary/5 rotate-3" />
+              <figure className="relative overflow-hidden rounded-[1.7rem] bg-soft shadow-2xl shadow-ink/10">
+                <img
+                  src="/consulting-room.jpg"
+                  alt="Private consulting room in Taman Yarl"
+                  width={900}
+                  height={1200}
+                  className="aspect-[4/4.7] w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+                <figcaption className="absolute right-5 bottom-5 left-5 rounded-2xl border border-white/25 bg-white/90 p-4 shadow-xl backdrop-blur-md sm:p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="text-[10px] font-bold tracking-[.18em] text-primary uppercase">{t("hero_named")}</p>
+                      <p className="mt-1 font-display text-xl font-semibold text-ink">{DOCTOR.shortName}</p>
+                      <p className="mt-1 flex items-center gap-1.5 text-xs text-muted"><MapPin className="size-3.5" />{DOCTOR.place}</p>
+                    </div>
+                    <span className="rounded-xl bg-primary/10 p-3 text-primary"><Stethoscope className="size-5" /></span>
+                  </div>
+                </figcaption>
+              </figure>
+              <div className="absolute -left-5 top-10 hidden items-center gap-3 rounded-2xl border border-line/70 bg-white px-4 py-3 shadow-xl sm:flex">
+                <span className="rounded-xl bg-emerald-50 p-2.5 text-emerald-700"><ShieldCheck className="size-5" /></span>
+                <span><strong className="block text-sm text-ink">{t("hero_mmc")}</strong><small className="text-xs text-muted">Professional care</small></span>
+              </div>
             </div>
           </div>
-          <figure className="relative">
-            <div className="overflow-hidden rounded-xl border border-line shadow-card">
-              <img
-                src="/consulting-room.jpg"
-                alt="Private consulting room, Taman Yarl"
-                width={900}
-                height={1200}
-                className="aspect-4/5 w-full object-cover"
-              />
-            </div>
-            <figcaption className="absolute right-4 bottom-4 left-4 rounded-lg bg-surface/90 px-4 py-3 text-sm backdrop-blur-sm">
-              <p className="font-medium">{t("hero_named")}</p>
-              <p className="text-xs text-muted">{DOCTOR.address}</p>
-            </figcaption>
-          </figure>
         </section>
 
-        <section className="border-y border-line bg-surface">
-          <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:grid-cols-4 sm:px-6">
-            {[
-              [t("trust_mmc"), ShieldCheck],
-              [t("trust_reg"), ShieldCheck],
-              [t("trust_visit"), Clock3],
-              [t("trust_lang"), Languages],
-            ].map(([label, Icon]) => {
-              const I = Icon as typeof ShieldCheck;
-              return (
-                <div key={String(label)} className="flex items-center gap-3 text-sm whitespace-nowrap">
-                  <I className="size-4 text-primary" />
-                  <span>{label as string}</span>
+        <section className="border-y border-line bg-white">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-5 px-5 py-7 sm:px-8 md:grid-cols-4">
+            {trust.map(({ icon: Icon, label }) => (
+              <div key={label} className="flex items-center gap-3 text-sm font-medium text-ink/75">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/7 text-primary"><Icon className="size-[18px]" /></span>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-bold tracking-[.2em] text-primary uppercase">{t("service_kicker")}</p>
+              <h2 className="mt-3 max-w-2xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">{t("service_title")}</h2>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-muted">Thoughtful, accessible primary care with a clear next step at every stage.</p>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {services.map(({ icon: Icon, title, desc, tag }) => (
+              <article key={tag} className="group rounded-2xl border border-line bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-primary/8 text-primary"><Icon className="size-5" /></span>
+                  <span className="font-mono text-xs text-muted/70">{tag}</span>
                 </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <p className="text-[11px] font-semibold tracking-[0.2em] text-primary uppercase">{t("service_kicker")}</p>
-          <h2 className="mt-3 max-w-xl text-3xl font-medium sm:text-4xl">{t("service_title")}</h2>
-          <div className="mt-10 divide-y divide-line border-y border-line">
-            {services.map(([n, title, desc]) => (
-              <article key={n} className="grid gap-2 py-6 sm:grid-cols-[4rem_1fr_1.4fr] sm:items-baseline">
-                <p className="font-mono text-xs text-muted">{n}</p>
-                <h3 className="font-display text-2xl font-medium">{title}</h3>
-                <p className="text-sm text-muted">{desc}</p>
+                <h3 className="mt-7 font-display text-2xl font-semibold">{title}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">{desc}</p>
+                <a href="#how" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-primary">Explore care <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" /></a>
               </article>
             ))}
           </div>
         </section>
 
         <section className="bg-primary text-primary-fg">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-            <p className="text-[11px] font-semibold tracking-[0.2em] uppercase opacity-80">{t("why_kicker")}</p>
-            <h2 className="mt-3 max-w-xl text-3xl font-medium sm:text-4xl">{t("why_title")}</h2>
-            <div className="mt-10 grid gap-8 sm:grid-cols-3">
-              {why.map(([title, desc]) => (
-                <article key={title}>
-                  <h3 className="font-display text-xl">{title}</h3>
-                  <p className="mt-2 text-sm text-primary-fg/80">{desc}</p>
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+            <p className="text-xs font-bold tracking-[.2em] uppercase opacity-70">{t("why_kicker")}</p>
+            <h2 className="mt-3 max-w-2xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">{t("why_title")}</h2>
+            <div className="mt-12 grid gap-8 sm:grid-cols-3">
+              {[
+                [t("why_1_t"), t("why_1_d")],
+                [t("why_2_t"), t("why_2_d")],
+                [t("why_3_t"), t("why_3_d")],
+              ].map(([title, desc], i) => (
+                <article key={title} className="border-t border-white/20 pt-5">
+                  <p className="font-mono text-xs opacity-55">0{i + 1}</p>
+                  <h3 className="mt-4 font-display text-2xl font-semibold">{title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-primary-fg/75">{desc}</p>
                 </article>
               ))}
             </div>
@@ -136,16 +160,20 @@ function Home() {
 
         <CareNavigator />
 
-        <section id="how" className="border-t border-line bg-surface">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-            <p className="text-[11px] font-semibold tracking-[0.2em] text-primary uppercase">{t("how_kicker")}</p>
-            <h2 className="mt-3 text-3xl font-medium sm:text-4xl">{t("how_title")}</h2>
-            <div className="mt-10 grid gap-6 sm:grid-cols-3">
-              {how.map(([n, title, desc]) => (
-                <article key={n} className="rounded-xl border border-line bg-canvas p-6">
-                  <p className="font-mono text-xs text-muted">{n}</p>
-                  <h3 className="mt-3 font-display text-2xl">{title}</h3>
-                  <p className="mt-2 text-sm text-muted">{desc}</p>
+        <section id="how" className="border-y border-line bg-white">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+            <p className="text-xs font-bold tracking-[.2em] text-primary uppercase">{t("how_kicker")}</p>
+            <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">{t("how_title")}</h2>
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
+              {[
+                [t("how_1_t"), t("how_1_d")],
+                [t("how_2_t"), t("how_2_d")],
+                [t("how_3_t"), t("how_3_d")],
+              ].map(([title, desc], i) => (
+                <article key={title} className="rounded-2xl bg-canvas p-7">
+                  <span className="grid size-10 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-fg">{i + 1}</span>
+                  <h3 className="mt-6 font-display text-2xl font-semibold">{title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted">{desc}</p>
                 </article>
               ))}
             </div>
@@ -154,34 +182,32 @@ function Home() {
 
         <HealthHub />
 
-        <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
-          <div>
-            <h2 className="font-display text-3xl">{t("hours_title")}</h2>
-            <p className="mt-1 text-xs text-muted">{t("hours_tz")}</p>
-            <div className="mt-5 divide-y divide-line rounded-xl border border-line bg-surface">
+        <section className="mx-auto grid max-w-7xl gap-8 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-24">
+          <div className="rounded-2xl border border-line bg-white p-7 sm:p-9">
+            <div className="flex items-center gap-3">
+              <span className="grid size-11 place-items-center rounded-xl bg-primary/8 text-primary"><CalendarDays className="size-5" /></span>
+              <div><p className="text-xs font-bold tracking-wider text-primary uppercase">{t("hours_title")}</p><p className="text-xs text-muted">{t("hours_tz")}</p></div>
+            </div>
+            <div className="mt-6 divide-y divide-line">
               {hours.length === 0 ? (
-                <p className="p-5 text-sm text-muted">{t("hours_empty")}</p>
-              ) : (
-                hours.map((h, i) => (
-                  <div key={`${h.day_of_week}-${i}`} className="flex justify-between px-5 py-3 text-sm">
-                    <span>{lang === "ms" ? DAYS[Number(h.day_of_week)].ms : DAYS[Number(h.day_of_week)].en}</span>
-                    <span className="tabular-nums text-muted">
-                      {h.start_time} – {h.end_time}
-                    </span>
-                  </div>
-                ))
-              )}
+                <p className="py-4 text-sm text-muted">{t("hours_empty")}</p>
+              ) : hours.map((h, i) => (
+                <div key={`${h.day_of_week}-${i}`} className="flex justify-between gap-4 py-3 text-sm">
+                  <span className="font-medium">{lang === "ms" ? DAYS[Number(h.day_of_week)].ms : DAYS[Number(h.day_of_week)].en}</span>
+                  <span className="tabular-nums text-muted">{h.start_time} – {h.end_time}</span>
+                </div>
+              ))}
             </div>
           </div>
-          <div>
-            <h2 className="font-display text-3xl">{t("practice_title")}</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted">{t("practice_text")}</p>
-            <p className="mt-4 text-sm font-medium">{t("practice_note")}</p>
-            <img
-              src="/letterhead-desk.jpg"
-              alt=""
-              className="mt-6 aspect-16/9 w-full rounded-xl object-cover"
-            />
+          <div className="flex flex-col justify-center rounded-2xl bg-[#e8f1ef] p-7 sm:p-9">
+            <p className="text-xs font-bold tracking-[.2em] text-primary uppercase">{t("practice_title")}</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold">{DOCTOR.shortName}</h2>
+            <p className="mt-4 text-sm leading-7 text-ink/70">{t("practice_text")}</p>
+            <p className="mt-4 text-sm font-semibold text-primary">{t("practice_note")}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button className="rounded-full" asChild><Link to="/login">{t("hero_cta")} <ArrowRight className="size-4" /></Link></Button>
+              <Button variant="outline" className="rounded-full border-primary/20 bg-white" asChild><a href="tel:999">{t("emergency")}</a></Button>
+            </div>
           </div>
         </section>
       </main>
