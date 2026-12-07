@@ -74,5 +74,8 @@ The repository is not a blank starter. Preserve the existing app shell, authenti
 - No dedicated Locum domain or production deployment is confirmed.
 - No automated 3,000-word checkpoint mechanism is configured. This is a manual working convention unless separate automation is explicitly set up and tested.
 
-## 10. Operating principles
+## 10. Database/auth audit update — 2026-12-07
+A static source audit has now been recorded in `03_DATABASE_AND_AUTH_AUDIT.md`. It confirms Neon/PGlite selection, top-level migration behaviour, Better Auth middleware and the existing single-clinician model. The Locum marketplace requires separate doctor profiles, facility memberships and facility-scoped permissions; do not repurpose `profiles.role` as a marketplace RBAC system. No production DB was queried and no schema or app code was changed during the audit.
+
+## 11. Operating principles
 Preserve telehealth continuity; launch owner-operated first but design for marketplace expansion; enforce distinct doctor, facility and admin permissions; protect credentials and patient data; record schema changes through migrations; distinguish implemented functionality from proposals; never expose secrets or patient information.
