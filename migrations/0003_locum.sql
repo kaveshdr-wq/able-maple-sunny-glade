@@ -167,7 +167,7 @@ create index if not exists locum_shift_applications_shift_idx
 create table if not exists locum_bookings (
   id text primary key,
   shift_id text not null,
-  application_id text references locum_shift_applications (id) on delete set null,
+  application_id text,
   facility_id text not null,
   doctor_profile_id text not null references locum_doctor_profiles (id) on delete restrict,
   status text not null default 'pending_confirmation'
@@ -184,7 +184,7 @@ create table if not exists locum_bookings (
   foreign key (shift_id, facility_id)
     references locum_shifts (id, facility_id) on delete restrict,
   foreign key (application_id, shift_id, doctor_profile_id)
-    references locum_shift_applications (id, shift_id, doctor_profile_id) on delete set null
+    references locum_shift_applications (id, shift_id, doctor_profile_id) on delete restrict
 );
 create unique index if not exists locum_bookings_one_active_assignment_idx
   on locum_bookings (shift_id)
