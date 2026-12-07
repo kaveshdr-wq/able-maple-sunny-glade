@@ -42,6 +42,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
           </span>
         </Link>
         <nav className="flex items-center gap-1 sm:gap-2">
+          <Link to="/locum" className="hidden text-sm text-muted hover:text-ink sm:inline">Locum</Link>
           <a href="/#tools" className="hidden text-sm text-muted hover:text-ink sm:inline">
             {t("nav_hub")}
           </a>
