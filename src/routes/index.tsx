@@ -62,6 +62,9 @@ function Home() {
               <Button size="lg" variant="outline" asChild>
                 <a href="#care">{t("hero_secondary")}</a>
               </Button>
+              <Button size="lg" variant="ghost" asChild>
+                <Link to="/locum">Locum services</Link>
+              </Button>
             </div>
             <div className="mt-8 flex flex-wrap gap-2">
               <span className="rounded-full bg-soft px-3 py-1 text-xs text-muted">{t("hero_registered")}</span>
