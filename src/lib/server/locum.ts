@@ -123,6 +123,7 @@ export const saveLocumDoctorProfile = createServerFn({ method: "POST" })
             when locum_doctor_credentials.registration_reference is distinct from excluded.registration_reference
             then 'pending' else locum_doctor_credentials.verification_status end,
           updated_at = now()
+        returning id
       ), apc as (
         insert into locum_doctor_credentials
           (id, doctor_profile_id, credential_type, issuing_authority, expires_on)
@@ -133,6 +134,7 @@ export const saveLocumDoctorProfile = createServerFn({ method: "POST" })
             when locum_doctor_credentials.expires_on is distinct from excluded.expires_on
             then 'pending' else locum_doctor_credentials.verification_status end,
           updated_at = now()
+        returning id
       )
       select id from profile
     `, [profileId, context.userId, displayName, professionalBio || null, years ?? null, mmcId, mmcReference, apcId, apcExpiry]);
@@ -203,6 +205,7 @@ export const registerLocumFacility = createServerFn({ method: "POST" })
           (id, actor_user_id, action, target_type, target_id, facility_id)
         select $15, $6, 'facility_registered', 'facility', facility.id, facility.id
         from facility join membership on membership.facility_id = facility.id
+        returning id
       )
       select facility.id, site.id as site_id
       from facility join site on site.facility_id = facility.id
