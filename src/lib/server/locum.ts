@@ -91,7 +91,12 @@ export const saveLocumDoctorProfile = createServerFn({ method: "POST" })
     const years = data.yearsExperience;
     if (displayName.length < 2) throw new Error("Enter your professional display name.");
     if (!mmcReference) throw new Error("Enter your MMC registration reference.");
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(apcExpiry) || Number.isNaN(Date.parse(apcExpiry))) {
+    const apcDate = new Date(\`\${apcExpiry}T00:00:00.000Z\`);
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(apcExpiry) ||
+      Number.isNaN(apcDate.getTime()) ||
+      apcDate.toISOString().slice(0, 10) !== apcExpiry
+    ) {
       throw new Error("Enter a valid APC expiry date.");
     }
     if (years != null && (!Number.isInteger(years) || years < 0 || years > 60)) {
