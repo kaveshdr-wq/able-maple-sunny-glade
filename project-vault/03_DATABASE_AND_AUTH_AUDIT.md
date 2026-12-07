@@ -117,3 +117,9 @@ Before writing 0003_locum.sql:
 5. Then prepare a migration proposal and review it before applying to any shared or production database.
 
 Audit conclusion: the existing identity and database infrastructure can support Locum, but the current clinic schema and single-doctor assumptions should not be reused as the marketplace permission model.
+
+
+## 8. Implementation action taken — 2026-12-07
+An additive schema draft now exists at `migrations/0003_locum.sql` on `locum-development`. It creates the Locum domain tables and relational constraints without modifying the existing telehealth tables. The permission/onboarding contract is recorded in `project-vault/04_LOCUM_PERMISSION_AND_ONBOARDING.md`.
+
+This migration has not been executed. No live database was queried or changed. No application code, server authorization guards, onboarding screens, storage integration or WhatsApp integration have been implemented. Do not deploy/merge into an environment whose build runs migrations against a shared database until reviewed and tested.
