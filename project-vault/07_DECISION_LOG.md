@@ -1,6 +1,6 @@
 # JalurMD Decision Log
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 | ID | Decision | Status | Rationale / notes |
 |---|---|---|---|
@@ -16,6 +16,7 @@ Last updated: 2026-12-06
 | D-010 | Do not assume Supabase is production database | Technical safeguard | Previous access attempt failed; current code shows PostgreSQL/Kysely and PGlite |
 | D-011 | Locum schema is additive and separate from telehealth clinical tables | Implementation draft committed | `migrations/0003_locum.sql`; not applied pending review/testing |
 | D-012 | Locum roles are separate doctor profiles, facility-scoped memberships and explicit platform-admin grants | Implementation contract committed | Do not expand existing `profiles.role` for marketplace permissions |
+| D-013 | First Locum milestone is authenticated doctor and facility onboarding | Implemented in development branch | Doctor profile remains private; facility and credential verification remain pending until manual review |
 
 ## Open decisions
 - Confirm canonical JalurMD domain and hosting.
