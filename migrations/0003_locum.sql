@@ -215,7 +215,7 @@ create table if not exists locum_verification_reviews (
   decision text not null check (decision in ('verified', 'rejected', 'needs_information', 'suspended')),
   notes text,
   created_at timestamptz not null default now(),
-  check ((credential_id is not null)::integer + (facility_id is not null)::integer = 1)
+  check ((credential_id is not null) <> (facility_id is not null))
 );
 create index if not exists locum_verification_reviews_credential_idx
   on locum_verification_reviews (credential_id, created_at);
