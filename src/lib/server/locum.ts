@@ -46,7 +46,7 @@ export const getLocumOnboarding = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async ({ context }): Promise<LocumOnboarding> => {
     const sql = await getSql();
-    const doctors = await sql<LocumDoctorProfile>(`
+    const doctors = await sql.query<LocumDoctorProfile>(`
       select
         p.id, p.display_name, p.professional_bio, p.years_experience,
         p.verification_status, p.profile_visibility,
@@ -60,7 +60,7 @@ export const getLocumOnboarding = createServerFn({ method: "GET" })
       where p.user_id = $1
       limit 1
     `, [context.userId]);
-    const facilities = await sql<LocumFacilitySummary>(`
+    const facilities = await sql.query<LocumFacilitySummary>(`
       select
         f.id, f.legal_name, f.display_name, f.facility_type, f.verification_status,
         m.membership_role, m.membership_status,
