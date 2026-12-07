@@ -33,10 +33,11 @@ This is a manual conversation-level convention, not an automatic cross-platform 
 - 02_ARCHITECTURE_AND_DATABASE.md — target architecture and proposed data model
 - 03_DATABASE_AND_AUTH_AUDIT.md — database, migrations and authentication audit
 - 04_LOCUM_PERMISSION_AND_ONBOARDING.md — roles, permission matrix and onboarding contract
-- migrations/0003_locum.sql — additive Locum schema draft (not applied)
+- migrations/0003_locum.sql — additive Locum schema (not applied)
+- src/lib/server/locum.ts and src/routes/locum.tsx — first authenticated onboarding milestone
 - 07_DECISION_LOG.md — durable decisions and open questions
 - 09_LLM_HANDOFF_PROMPT.md — provider-neutral prompt
 - 08_SESSION_HANDOVERS/ — chronological compact checkpoints
-- Latest checkpoint: 08_SESSION_HANDOVERS/2026-12-07-locum-schema-draft.md
+- Latest checkpoint: 08_SESSION_HANDOVERS/2026-12-07-onboarding-implementation.md
 
 Markdown is canonical. ZIP exports are generated from the Markdown vault when requested. Master storage is this private GitHub repository. Initial documents do not mean Locum features have been implemented or deployed.
