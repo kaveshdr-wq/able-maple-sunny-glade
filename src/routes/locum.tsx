@@ -81,7 +81,7 @@ function LocumOnboardingPage() {
     } else if (!isPending) {
       setLoading(false);
     }
-  }, [user, isPending]);
+  }, [user?.id, isPending]);
 
   async function saveDoctor(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
