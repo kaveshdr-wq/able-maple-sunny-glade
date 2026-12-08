@@ -34,6 +34,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
         <nav className="flex items-center gap-2 sm:gap-5">
           <a href="/#care" className="hidden text-sm font-medium text-muted transition hover:text-primary md:inline">{t("nav_hub")}</a>
           <a href="/#how" className="hidden text-sm font-medium text-muted transition hover:text-primary md:inline">How it works</a>
+          <Link to="/locum" className="hidden text-sm font-semibold text-primary transition hover:text-primary/80 md:inline">Locum</Link>
           <LangToggle />
           {isPending ? (
             <div className="h-10 w-24 animate-pulse rounded-full bg-soft" />
