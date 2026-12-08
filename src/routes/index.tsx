@@ -142,6 +142,13 @@ function Home() {
                   <h3 className="mt-4 font-display text-xl font-semibold">Unit Vector</h3>
                   <p className="mt-1 text-sm text-muted">Langkawi · 2019–2021</p>
                 </article>
+                <article className="rounded-2xl border border-line bg-canvas p-5">
+                  <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><Video className="size-5" /></span>
+                  <h3 className="mt-4 font-display text-xl font-semibold">Digital Health</h3>
+                  <p className="mt-1 text-sm font-medium text-ink/75">Speedoc · Kuala Lumpur</p>
+                  <p className="mt-1 text-sm font-medium text-ink/75">FEV3R · Malaysia</p>
+                  <p className="mt-2 text-xs text-muted">2022–2025</p>
+                </article>
               </div>
             </div>
           </div>
