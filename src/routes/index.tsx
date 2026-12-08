@@ -120,7 +120,7 @@ function Home() {
             <div className="relative mx-auto w-full max-w-[19rem]">
               <div className="absolute -inset-3 rotate-3 rounded-[2rem] bg-primary/10" />
               <div className="relative overflow-hidden rounded-[1.7rem] border-[6px] border-white bg-soft shadow-xl shadow-ink/10">
-                <img src="/dr-kavesh-profile.svg" alt="Dr Kavesh in clinical attire" width="400" height="400" className="aspect-square w-full object-cover" />
+                <img src="/dr-kavesh-profile.webp" alt="Dr Kavesh in clinical attire" width="400" height="400" className="aspect-square w-full object-cover" />
               </div>
               <div className="absolute -bottom-4 -right-3 rounded-xl border border-line bg-white px-4 py-3 shadow-lg">
                 <p className="text-[10px] font-bold uppercase tracking-[.16em] text-primary">JalurMD</p>
