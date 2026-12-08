@@ -131,6 +131,13 @@ function Home() {
               <p className="text-xs font-bold tracking-[.2em] text-primary uppercase">Meet your doctor</p>
               <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Care shaped by real clinical experience.</h2>
               <p className="mt-5 text-base leading-8 text-muted">Dr Kavesh brings a practical, patient-centred approach to every consultation, informed by experience across different clinical settings.</p>
+              <article className="mb-4 rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:col-span-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs font-bold uppercase tracking-[.16em] text-primary">Current</p>
+                  <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-primary ring-1 ring-primary/15">Integrative Digital Health</span>
+                </div>
+                <h3 className="mt-3 font-display text-xl font-semibold">Poliklinik Astra Medika</h3>
+              </article>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 <article className="rounded-2xl border border-line bg-canvas p-5">
                   <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><Stethoscope className="size-5" /></span>
