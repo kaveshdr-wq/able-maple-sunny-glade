@@ -115,6 +115,38 @@ function Home() {
           </div>
         </section>
 
+        <section id="doctor" className="border-y border-line bg-white">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16 lg:py-20">
+            <div className="relative mx-auto w-full max-w-[19rem]">
+              <div className="absolute -inset-3 rotate-3 rounded-[2rem] bg-primary/10" />
+              <div className="relative overflow-hidden rounded-[1.7rem] border-[6px] border-white bg-soft shadow-xl shadow-ink/10">
+                <img src="/dr-kavesh-profile.svg" alt="Dr Kavesh in clinical attire" width="400" height="400" className="aspect-square w-full object-cover" />
+              </div>
+              <div className="absolute -bottom-4 -right-3 rounded-xl border border-line bg-white px-4 py-3 shadow-lg">
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-primary">JalurMD</p>
+                <p className="mt-0.5 text-sm font-semibold text-ink">Your doctor</p>
+              </div>
+            </div>
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold tracking-[.2em] text-primary uppercase">Meet your doctor</p>
+              <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Care shaped by real clinical experience.</h2>
+              <p className="mt-5 text-base leading-8 text-muted">Dr Kavesh brings a practical, patient-centred approach to every consultation, informed by experience across different clinical settings.</p>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                <article className="rounded-2xl border border-line bg-canvas p-5">
+                  <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><Stethoscope className="size-5" /></span>
+                  <h3 className="mt-4 font-display text-xl font-semibold">Emergency Medicine</h3>
+                  <p className="mt-1 text-sm text-muted">Alor Setar</p>
+                </article>
+                <article className="rounded-2xl border border-line bg-canvas p-5">
+                  <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><MapPin className="size-5" /></span>
+                  <h3 className="mt-4 font-display text-xl font-semibold">Unit Vector</h3>
+                  <p className="mt-1 text-sm text-muted">Langkawi · 2019–2021</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
