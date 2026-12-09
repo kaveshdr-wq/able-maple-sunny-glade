@@ -1,5 +1,7 @@
+import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Building2, CalendarDays, MapPin, ShieldCheck, Stethoscope } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays, Copy, MapPin, MessageCircle, ShieldCheck, Stethoscope } from "lucide-react";
+import { toast } from "sonner";
 import { EmergencyStrip, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Button } from "@/components/ui/button";
 
@@ -12,6 +14,36 @@ const steps = [
 ];
 
 function LocumPage() {
+
+  const [clinic, setClinic] = useState("");
+  const [location, setLocation] = useState("");
+  const [date, setDate] = useState("");
+  const [start, setStart] = useState("09:00");
+  const [end, setEnd] = useState("18:00");
+  const [rate, setRate] = useState("");
+  const [notes, setNotes] = useState("");
+  const vacancyMessage = useMemo(() => [
+    "Hello JalurMD, I would like to enquire about GP locum coverage.",
+    "",
+    "Clinic: " + (clinic || "[Clinic name]"),
+    "Location: " + (location || "[Area / city]"),
+    "Date: " + (date || "[Date]"),
+    "Shift: " + start + "–" + end,
+    rate ? "Proposed rate: " + rate : "",
+    notes ? "Additional details: " + notes : "",
+    "",
+    "Please let me know if this may be suitable. I understand the assignment is subject to availability and confirmation.",
+  ].filter(Boolean).join("\n"), [clinic, location, date, start, end, rate, notes]);
+  const canSend = Boolean(clinic.trim() && location.trim() && date && start && end);
+
+  async function copyVacancy() {
+    try {
+      await navigator.clipboard.writeText(vacancyMessage);
+      toast.success("Vacancy brief copied");
+    } catch {
+      toast.error("Copy unavailable. Please select and copy the message.");
+    }
+  }
   return (
     <div className="min-h-screen bg-canvas">
       <EmergencyStrip />
@@ -41,6 +73,59 @@ function LocumPage() {
                 <div className="flex gap-3"><CalendarDays className="mt-0.5 size-5 shrink-0 text-teal-200" /><div><p className="font-semibold">Clear shift details</p><p className="mt-1 text-sm text-white/60">Date, hours, location and requirements</p></div></div>
                 <div className="flex gap-3"><ShieldCheck className="mt-0.5 size-5 shrink-0 text-teal-200" /><div><p className="font-semibold">Doctor-reviewed confirmation</p><p className="mt-1 text-sm text-white/60">No assignment is confirmed automatically</p></div></div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:items-start">
+            <div className="pt-2">
+              <p className="text-xs font-bold tracking-[.2em] text-primary uppercase">A useful shortcut for clinics</p>
+              <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight">Build a locum request in under a minute.</h2>
+              <p className="mt-4 text-base leading-7 text-muted">Enter the shift details once. JalurMD turns them into a clear WhatsApp enquiry, so the important information arrives together instead of across a dozen messages.</p>
+              <div className="mt-7 flex items-start gap-3 rounded-2xl border border-primary/15 bg-primary/5 p-4">
+                <ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" />
+                <p className="text-sm leading-6 text-ink/75">This is an enquiry template, not an instant booking. Availability, rate and terms are reviewed personally before anything is confirmed.</p>
+              </div>
+            </div>
+            <div className="grid gap-5 rounded-[1.75rem] border border-line bg-white p-5 shadow-xl shadow-ink/5 sm:p-7">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-1.5 text-sm font-semibold text-ink">Clinic name
+                  <input value={clinic} onChange={(e) => setClinic(e.target.value)} placeholder="e.g. Klinik Sentosa" className="h-11 rounded-xl border border-line bg-canvas px-3 font-normal outline-none focus:border-primary" />
+                </label>
+                <label className="grid gap-1.5 text-sm font-semibold text-ink">Location
+                  <input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Area, city or state" className="h-11 rounded-xl border border-line bg-canvas px-3 font-normal outline-none focus:border-primary" />
+                </label>
+                <label className="grid gap-1.5 text-sm font-semibold text-ink">Shift date
+                  <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="h-11 rounded-xl border border-line bg-canvas px-3 font-normal outline-none focus:border-primary" />
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="grid gap-1.5 text-sm font-semibold text-ink">Start
+                    <input type="time" value={start} onChange={(e) => setStart(e.target.value)} className="h-11 min-w-0 rounded-xl border border-line bg-canvas px-2 font-normal outline-none focus:border-primary" />
+                  </label>
+                  <label className="grid gap-1.5 text-sm font-semibold text-ink">End
+                    <input type="time" value={end} onChange={(e) => setEnd(e.target.value)} className="h-11 min-w-0 rounded-xl border border-line bg-canvas px-2 font-normal outline-none focus:border-primary" />
+                  </label>
+                </div>
+                <label className="grid gap-1.5 text-sm font-semibold text-ink sm:col-span-2">Proposed rate <span className="font-normal text-muted">(optional)</span>
+                  <input value={rate} onChange={(e) => setRate(e.target.value)} placeholder="e.g. RM X per hour / session" className="h-11 rounded-xl border border-line bg-canvas px-3 font-normal outline-none focus:border-primary" />
+                </label>
+                <label className="grid gap-1.5 text-sm font-semibold text-ink sm:col-span-2">Additional details <span className="font-normal text-muted">(optional)</span>
+                  <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} placeholder="Expected patient load, required experience, accommodation, etc." className="resize-y rounded-xl border border-line bg-canvas px-3 py-2 font-normal outline-none focus:border-primary" />
+                </label>
+              </div>
+              <div className="rounded-2xl bg-[#102b32] p-4 text-white sm:p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-xs font-bold tracking-[.16em] text-teal-200 uppercase">Your message preview</p>
+                  <span className="rounded-full bg-white/10 px-2.5 py-1 text-[10px] text-white/65">WhatsApp-ready</span>
+                </div>
+                <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-6 text-white/85">{vacancyMessage}</pre>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Button type="button" variant="outline" className="h-12 flex-1 rounded-full" onClick={copyVacancy}><Copy className="mr-2 size-4" /> Copy request</Button>
+                <Button type="button" className="h-12 flex-1 rounded-full" disabled={!canSend} onClick={() => window.open("https://wa.me/?text=" + encodeURIComponent(vacancyMessage), "_blank", "noopener,noreferrer")}><MessageCircle className="mr-2 size-4" /> Continue in WhatsApp <ArrowRight className="ml-2 size-4" /></Button>
+              </div>
+              {!canSend && <p className="text-center text-xs text-muted">Add the clinic name, location and date to continue to WhatsApp.</p>}
             </div>
           </div>
         </section>
