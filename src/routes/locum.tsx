@@ -34,7 +34,7 @@ function LocumPage() {
     "",
     "Please let me know if this may be suitable. I understand the assignment is subject to availability and confirmation.",
   ].filter(Boolean).join("\n"), [clinic, location, date, start, end, rate, notes]);
-  const canSend = Boolean(clinic.trim() && location.trim() && date && start && end);
+  const canSend = Boolean(clinic.trim() && location.trim() && date && start && end);\n  const whatsappNumber = "61073534071";
 
   async function copyVacancy() {
     try {
@@ -58,7 +58,7 @@ function LocumPage() {
               <p className="mt-6 max-w-xl text-lg leading-8 text-white/75">A direct, doctor-led locum service connecting Malaysian clinics with independent GP coverage, nationwide.</p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Button size="lg" className="h-12 rounded-full bg-white px-6 text-[#102b32] hover:bg-white/90" asChild><Link to="/login">Clinic sign in <ArrowRight className="ml-2 size-4" /></Link></Button>
-                <a href="#how-it-works" className="inline-flex h-12 items-center rounded-full border border-white/30 px-6 text-sm font-semibold text-white transition hover:bg-white/10">How it works</a>
+                <a href="https://wa.me/61073534071?text=Hello%20Dr%20Kavesh%2C%20I%20would%20like%20to%20enquire%20about%20GP%20locum%20coverage." target="_blank" rel="noreferrer" className="inline-flex h-12 items-center rounded-full border border-white/30 px-6 text-sm font-semibold text-white transition hover:bg-white/10">WhatsApp Dr Kavesh</a>
               </div>
               <div className="mt-8 flex flex-wrap gap-2 text-xs font-medium text-white/70">
                 <span className="rounded-full border border-white/15 px-3 py-2">Nationwide Malaysia</span><span className="rounded-full border border-white/15 px-3 py-2">General Practice</span><span className="rounded-full border border-white/15 px-3 py-2">Fixed-rate approach</span>
@@ -123,7 +123,7 @@ function LocumPage() {
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Button type="button" variant="outline" className="h-12 flex-1 rounded-full" onClick={copyVacancy}><Copy className="mr-2 size-4" /> Copy request</Button>
-                <Button type="button" className="h-12 flex-1 rounded-full" disabled={!canSend} onClick={() => window.open("https://wa.me/?text=" + encodeURIComponent(vacancyMessage), "_blank", "noopener,noreferrer")}><MessageCircle className="mr-2 size-4" /> Continue in WhatsApp <ArrowRight className="ml-2 size-4" /></Button>
+                <Button type="button" className="h-12 flex-1 rounded-full" disabled={!canSend} onClick={() => window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(vacancyMessage), "_blank", "noopener,noreferrer")}><MessageCircle className="mr-2 size-4" /> Continue in WhatsApp <ArrowRight className="ml-2 size-4" /></Button>
               </div>
               {!canSend && <p className="text-center text-xs text-muted">Add the clinic name, location and date to continue to WhatsApp.</p>}
             </div>
@@ -135,7 +135,7 @@ function LocumPage() {
             {steps.map((step) => <article key={step.number} className="rounded-2xl border border-line bg-white p-6"><span className="font-mono text-sm font-semibold text-primary">{step.number}</span><h3 className="mt-5 font-display text-2xl font-semibold">{step.title}</h3><p className="mt-3 text-sm leading-7 text-muted">{step.description}</p></article>)}
           </div>
         </section>
-        <section className="border-y border-line bg-white"><div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 md:grid-cols-[1fr_auto] md:items-center"><div><p className="text-xs font-bold tracking-[.2em] text-primary uppercase">JalurMD Locum</p><h2 className="mt-3 font-display text-3xl font-semibold">A personal service, with clear communication.</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-muted">The initial service is managed directly by Dr Kavesh. Availability, rates and each assignment are discussed before confirmation.</p></div><div className="flex items-center gap-3 text-sm text-muted"><Building2 className="size-5 text-primary" /> Clinic enquiries welcome</div></div></section>
+        <section className="border-y border-line bg-white"><div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 md:grid-cols-[1fr_auto] md:items-center"><div><p className="text-xs font-bold tracking-[.2em] text-primary uppercase">JalurMD Locum</p><h2 className="mt-3 font-display text-3xl font-semibold">A personal service, with clear communication.</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-muted">The initial service is managed directly by Dr Kavesh. Availability, rates and each assignment are discussed before confirmation.</p></div><a href="https://wa.me/61073534071?text=Hello%20Dr%20Kavesh%2C%20I%20would%20like%20to%20enquire%20about%20GP%20locum%20coverage." target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 text-sm font-semibold text-primary hover:underline"><MessageCircle className="size-5" /> WhatsApp: +61073534071</a></div></section>
       </main>
       <SiteFooter />
     </div>
