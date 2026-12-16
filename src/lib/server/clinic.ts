@@ -496,8 +496,9 @@ function validateConsultationFile(input: { fileName: string; fileType: string; c
   }
 
   const fileName = input.fileName
-    .replace(/[\\/\\\\]/g, "_")
-    .replace(/[\\u0000-\\u001f\\u007f]/g, "")
+    .replace(/\//g, "_")
+    .replace(/\\/g, "_")
+    .replace(/[\u0000-\u001f\u007f]/g, "")
     .trim()
     .slice(0, 180);
   if (!fileName) throw new Error("Please provide a valid file name.");
