@@ -22,6 +22,12 @@ export default defineConfig({
           new URL("./src/lib/database-url.cloudflare.server.ts", import.meta.url),
         ),
       },
+      {
+        find: "@electric-sql/pglite",
+        replacement: fileURLToPath(
+          new URL("./src/lib/pglite-disabled.cloudflare.ts", import.meta.url),
+        ),
+      },
     ],
   },
   plugins: [
