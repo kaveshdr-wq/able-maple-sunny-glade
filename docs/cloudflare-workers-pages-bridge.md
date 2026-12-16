@@ -83,7 +83,7 @@ A Worker cannot directly claim the generated `*.pages.dev` project hostname. The
 The following actions require the Cloudflare dashboard or a Cloudflare API token; no Cloudflare account-management connector is available in this workspace:
 
 - Create a Hyperdrive configuration for the app's PostgreSQL database.
-- Configure Worker secrets (Better Auth and broker credentials).
+- Configure Worker secrets (Better Auth and broker credentials). The database URL is supplied by the Hyperdrive binding, not copied into a Git secret.
 - Deploy the Worker.
 - Add a Pages Service Binding named `JALURMD_APP` to the existing `jalurmd` Pages project, targeting `jalurmd-app-worker`.
 
