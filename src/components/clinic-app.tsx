@@ -175,7 +175,7 @@ export function ClinicApp() {
 
         <div id="dashboard-tabpanel" role="tabpanel" aria-labelledby={`dashboard-tab-${tab}`} tabIndex={0} className="mt-8 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
           {tab === "overview" && (
-            {isDoctor ? (
+            isDoctor ? (
               <Overview isDoctor onBook={() => setTab("book")} onVisits={() => setTab("visits")} />
             ) : profile ? (
               <PatientHome
@@ -185,7 +185,7 @@ export function ClinicApp() {
                 onVisits={() => setTab("visits")}
                 onProfile={() => setTab("profile")}
               />
-            ) : null}
+            ) : null
           )}
           {tab === "visits" && <Visits isDoctor={isDoctor} lang={lang} />}
           {tab === "book" && <BookPanel />}
