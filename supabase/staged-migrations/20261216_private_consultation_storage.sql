@@ -14,7 +14,8 @@ values (
     'application/pdf',
     'image/jpeg',
     'image/png',
-    'image/webp'
+    'image/webp',
+    'text/plain'
   ]
 )
 on conflict (id) do update
