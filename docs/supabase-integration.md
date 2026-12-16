@@ -34,4 +34,9 @@ The linked Supabase project contains existing `public` tables and permissive Sto
 
 ## Current status
 
-This branch contains the staged Storage setup and implementation notes only. The live Supabase project and JalurMD production deployment remain unchanged. The integration is not yet active.
+- The existing Better Auth + PGLite/Neon application path remains in place.
+- Consultation uploads now have server-side MIME allowlisting, base64 integrity checks, file-signature checks for PDF/JPEG/PNG/WebP, a 700 KB decoded-size cap, and filename sanitisation before database persistence.
+- The client file picker is aligned with the server allowlist.
+- The private Supabase Storage bucket SQL remains staged only; no Supabase project has been changed and no Storage adapter is active.
+- The Vercel preview for this branch built successfully. This does not constitute an end-to-end upload test.
+- The live Supabase project and JalurMD production deployment remain unchanged.
