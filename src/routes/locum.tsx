@@ -34,7 +34,8 @@ function LocumPage() {
     "",
     "Please let me know if this may be suitable. I understand the assignment is subject to availability and confirmation.",
   ].filter(Boolean).join("\n"), [clinic, location, date, start, end, rate, notes]);
-  const canSend = Boolean(clinic.trim() && location.trim() && date && start && end);\n  const whatsappNumber = "61073534071";
+  const canSend = Boolean(clinic.trim() && location.trim() && date && start && end);
+  const whatsappNumber = "61073534071";
 
   async function copyVacancy() {
     try {
