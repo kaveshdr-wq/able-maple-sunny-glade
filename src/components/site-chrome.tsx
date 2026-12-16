@@ -42,7 +42,7 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
             <>
               <SignedOut>
                 <Button variant="ghost" size="sm" className="hidden rounded-full sm:inline-flex" asChild><Link to="/login">{t("btn_signin")}</Link></Button>
-                <Button size="sm" className="rounded-full px-5" asChild><Link to="/login">{t("hero_cta")}</Link></Button>
+                <Button size="sm" className="rounded-full px-5" asChild><Link to="/login" search={{ mode: "signup" }}>Create patient account</Link></Button>
               </SignedOut>
               <SignedIn>
                 <Button variant="ghost" size="sm" className="rounded-full" asChild><Link to="/clinic">{t("btn_clinic")}</Link></Button>
