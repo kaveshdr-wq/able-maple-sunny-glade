@@ -10,13 +10,19 @@ import { Label } from "@/components/ui/label";
 import { claimClinician } from "@/lib/server/clinic";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/login")({ component: Login });
+export const Route = createFileRoute("/login")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    mode: search.mode === "signup" ? ("signup" as const) : ("signin" as const),
+  }),
+  component: Login,
+});
 
 function Login() {
   const { t } = useI18n();
+  const { mode: requestedMode } = Route.useSearch();
   const { user, isPending } = useCurrentUserState();
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"in" | "up">("in");
+  const [mode, setMode] = useState<"in" | "up">(requestedMode === "signup" ? "up" : "in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -109,13 +115,13 @@ function Login() {
                 autoComplete={mode === "up" ? "new-password" : "current-password"}
               />
             </div>
-            <label className="flex items-start gap-2 text-xs text-muted">
+            {mode === "in" && <label className="flex items-start gap-2 text-xs text-muted">
               <input type="checkbox" className="mt-0.5" checked={claim} onChange={(e) => setClaim(e.target.checked)} />
               <span>
                 <span className="block font-medium text-ink">{t("auth_clinician")}</span>
                 {t("auth_clinician_hint")}
               </span>
-            </label>
+            </label>}
             {error && <p className="text-sm text-danger">{error}</p>}
             <Button className="w-full" disabled={busy}>
               {mode === "in" ? t("auth_signin") : t("auth_signup_btn")}

@@ -66,6 +66,9 @@ function Home() {
                 <Button size="lg" variant="outline" className="h-12 rounded-full border-line bg-white/70 px-6" asChild>
                   <a href="#care">{t("hero_secondary")}</a>
                 </Button>
+                <Button size="lg" variant="outline" className="h-12 rounded-full border-line bg-white/70 px-6" asChild>
+                  <Link to="/login" search={{ mode: "signup" }}>Create patient account</Link>
+                </Button>
               </div>
               <div className="mt-8 flex flex-wrap gap-2">
                 {[t("hero_registered"), t("hero_mmc"), t("hero_place")].map((item) => (
