@@ -56,6 +56,7 @@ import {
   type Slot,
 } from "@/lib/server/clinic";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { PatientHome } from "@/components/patient-home";
 import { cn } from "@/lib/utils";
 
 type Tab =
@@ -113,7 +114,7 @@ export function ClinicApp() {
     { id: "patients", label: t("tab_patients"), icon: UserRound, doctor: true },
     { id: "hours", label: t("tab_hours"), icon: Clock, doctor: true },
     { id: "docs", label: t("tab_docs"), icon: FileText, doctor: true },
-    { id: "library", label: t("tab_library"), icon: Library },
+    { id: "library", label: t("tab_library"), icon: Library, doctor: true },
     { id: "profile", label: t("tab_profile"), icon: UserRound },
   ];
 
@@ -174,7 +175,17 @@ export function ClinicApp() {
 
         <div id="dashboard-tabpanel" role="tabpanel" aria-labelledby={`dashboard-tab-${tab}`} tabIndex={0} className="mt-8 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
           {tab === "overview" && (
-            <Overview isDoctor={isDoctor} onBook={() => setTab("book")} onVisits={() => setTab("visits")} />
+            {isDoctor ? (
+              <Overview isDoctor onBook={() => setTab("book")} onVisits={() => setTab("visits")} />
+            ) : profile ? (
+              <PatientHome
+                profile={profile}
+                displayName={user.displayName ?? "there"}
+                onBook={() => setTab("book")}
+                onVisits={() => setTab("visits")}
+                onProfile={() => setTab("profile")}
+              />
+            ) : null}
           )}
           {tab === "visits" && <Visits isDoctor={isDoctor} lang={lang} />}
           {tab === "book" && <BookPanel />}
