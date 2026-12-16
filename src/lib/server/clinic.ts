@@ -464,11 +464,52 @@ export const removeAvailability = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+const MAX_CONSULTATION_FILE_BYTES = 700_000;
+const ALLOWED_CONSULTATION_MIME_TYPES = new Set([
+  "application/pdf",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "text/plain",
+]);
+
+function validateConsultationFile(input: { fileName: string; fileType: string; content: string }) {
+  if (typeof input.content !== "string" || input.content.length > 950_000) {
+    throw new Error("File is too large (keep under 700 KB).");
+  }
+  const match = /^data:(application\/pdf|image\/jpeg|image\/png|image\/webp|text\/plain);base64,([A-Za-z0-9+/]+={0,2})$/.exec(input.content);
+  if (!match || match[1] !== input.fileType || !ALLOWED_CONSULTATION_MIME_TYPES.has(match[1])) {
+    throw new Error("Unsupported or invalid file format.");
+  }
+  const bytes = Buffer.from(match[2], "base64");
+  if (bytes.length > MAX_CONSULTATION_FILE_BYTES || bytes.toString("base64") !== match[2]) {
+    throw new Error("File is too large or malformed (maximum 700 KB).");
+  }
+
+  const isPdf = match[1] === "application/pdf" && bytes.subarray(0, 5).toString("ascii") === "%PDF-";
+  const isJpeg = match[1] === "image/jpeg" && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  const isPng = match[1] === "image/png" && bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  const isWebp = match[1] === "image/webp" && bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WEBP";
+  const isText = match[1] === "text/plain" && !bytes.includes(0);
+  if (!(isPdf || isJpeg || isPng || isWebp || isText)) {
+    throw new Error("The file contents do not match the selected file type.");
+  }
+
+  const fileName = input.fileName
+    .replace(/\//g, "_")
+    .replace(/\\/g, "_")
+    .replace(/[\u0000-\u001f\u007f]/g, "")
+    .trim()
+    .slice(0, 180);
+  if (!fileName) throw new Error("Please provide a valid file name.");
+  return { fileName, fileType: match[1], fileSize: bytes.length };
+}
+
 export const uploadFile = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator((input: { appointmentId: string; fileName: string; fileType: string; content: string }) => input)
   .handler(async ({ context, data }) => {
-    if (data.content.length > 950_000) throw new Error("File is too large (keep under 700 KB).");
+    const validated = validateConsultationFile(data);
     const sql = await getSql();
     const rows = await sql<Appointment>`select * from appointments where id = ${data.appointmentId} limit 1`;
     const appt = rows[0];
@@ -478,7 +519,7 @@ export const uploadFile = createServerFn({ method: "POST" })
     }
     await sql`
       insert into shared_files (id, appointment_id, uploaded_by, file_name, file_type, file_size, content)
-      values (${id()}, ${data.appointmentId}, ${context.userId}, ${data.fileName}, ${data.fileType}, ${data.content.length}, ${data.content})
+      values (${id()}, ${data.appointmentId}, ${context.userId}, ${validated.fileName}, ${validated.fileType}, ${validated.fileSize}, ${data.content})
     `;
     return { ok: true };
   });
