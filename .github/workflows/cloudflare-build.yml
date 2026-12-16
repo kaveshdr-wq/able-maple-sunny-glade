@@ -1,0 +1,33 @@
+name: Cloudflare Worker build
+
+on:
+  pull_request:
+    branches:
+      - feature/supabase-better-auth-integration
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "vite.config.cloudflare.ts"
+      - "wrangler.jsonc"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/cloudflare-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install isolated Cloudflare build tooling
+        run: npm install --no-save --package-lock=false @cloudflare/vite-plugin@1.72.1 wrangler
+      - name: Build the Cloudflare Worker
+        run: npx vite build --config vite.config.cloudflare.ts
+        env:
+          VITE_PUBLIC_HOSTNAME: jalurmd.pages.dev
+          VITE_AUTH_ENABLED: "true"
