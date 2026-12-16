@@ -288,7 +288,7 @@ function Visits({ isDoctor, lang }: { isDoctor: boolean; lang: "en" | "ms" }) {
   async function onUpload(id: string) {
     const input = document.createElement("input");
     input.type = "file";
-    input.accept = "image/*,.pdf,.txt";
+    input.accept = "application/pdf,image/jpeg,image/png,image/webp,text/plain,.pdf,.jpg,.jpeg,.png,.webp,.txt";
     input.onchange = async () => {
       const file = input.files?.[0];
       if (!file) return;
