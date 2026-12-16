@@ -6,41 +6,11 @@ import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 // @ts-expect-error JS plugin alongside the TS Vite config
 import { grokPwaPlugin } from "./scripts/grok-pwa-plugin.mjs";
-import { isMigrationFile } from "./scripts/migration-plan.mjs";
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
 
-/** The files src/lib/db.ts globs — same directory, same non-recursive scope. */
-function hasGlobbedMigrations(root: string): boolean {
-  try {
-    return readdirSync(join(root, "migrations")).some(isMigrationFile);
-  } catch {
-    return false;
-  }
-}
-
-function pgliteBootstrapPlugin() {
-  return {
-    name: "app-builder:pglite-bootstrap",
-    apply: "serve" as const,
-    async configureServer(server: import("vite").ViteDevServer) {
-      // Cloudflare local development uses the Hyperdrive binding. Do not
-      // silently bootstrap the in-memory PGlite fallback in this environment.
-      if (!hasGlobbedMigrations(server.config.root)) return;
-      const databaseUrl = process.env.DATABASE_URL;
-      if (!databaseUrl?.trim()) return;
-      try {
-        const mod = (await server.ssrLoadModule("/src/lib/db.ts")) as {
-          ensureDbReady?: () => Promise<void>;
-        };
-        if (typeof mod.ensureDbReady === "function") await mod.ensureDbReady();
-      } catch (error) {
-        console.error("[cloudflare] DB bootstrap failed:", error);
-        throw error;
-      }
-    },
-  };
-}
+// These are both runtime configuration and build-time flags in the existing app.
+// Defaults here apply only to the isolated Cloudflare build.
+process.env.VITE_AUTH_ENABLED ??= "true";
+process.env.VITE_PUBLIC_HOSTNAME ??= "jalurmd.pages.dev";
 
 export default defineConfig({
   resolve: {
@@ -56,7 +26,6 @@ export default defineConfig({
   },
   plugins: [
     cloudflare({ viteEnvironment: { name: "ssr" } }),
-    pgliteBootstrapPlugin(),
     grokPwaPlugin(),
     tailwindcss(),
     tanstackStart({ server: { entry: "./server.cloudflare.ts" } }),
